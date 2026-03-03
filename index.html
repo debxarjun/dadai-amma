@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0"
+    />
+    <meta charset="UTF-8" />
+    <title>First anniversary of love</title>
+    <link rel="stylesheet" type="text/css" href="./css/format.css" />
+  </head>
+
+  <body style="margin: 0px">
+    <audio id="bgMusic" loop preload="auto">
+      <source src="./music/music.mp3" type="audio/mpeg" />
+    </audio>
+    <canvas></canvas>
+    <div id="imgTxt">
+      <span id="Txt"></span> <br />
+      <span id="tmp"></span>
+      <img id="img" src="" />
+    </div>
+    <div id="heartTxt">
+      <span id="clickMe">Click!</span>
+      <div id="heart">
+        <button id="button" onclick="play()"></button>
+      </div>
+    </div>
+    <div id="content">
+      <h2 id="together">Heartiest Congratulations on being together for</h2>
+      <div id="timer">
+        <b id="d"></b> Days <b id="h"></b> Hours <b id="m"></b> Minutes
+        <b id="s"></b> Seconds
+      </div>
+    </div>
+
+    <div id="typeDiv">
+      <span id="txt1"></span> <br />
+      <span id="txt2"></span>
+    </div>
+
+    <script>
+      var ok = 0;
+      var flag = 1;
+      var myImage = document.getElementById("img");
+      var myTxt = document.getElementById("Txt");
+
+      var imageArray = [
+        "pic/dadai-amma1.jpeg",
+        "pic/dadai-amma2.jpeg",
+        "pic/dadai-amma3.jpeg",
+        "pic/dadai-amma4.jpeg",
+        "pic/dadai-amma5.jpeg",
+        "pic/dadai-amma6.jpeg",
+        "pic/dadai-amma7.jpeg",
+        "pic/dadai-amma8.jpeg",
+        "pic/dadai-amma9.jpeg",
+      ];
+
+      var imageIndex = 0;
+
+      var txtArray = ["❤️", "😊", "💕", "✨", "💖", "❤️", "😊", "💕", "✨"];
+
+      var len = imageArray.length;
+      var t = 0;
+
+      function play() {
+        var music = document.getElementById("bgMusic");
+
+        music
+          .play()
+          .then(() => {
+            console.log("Music started 🎵");
+          })
+          .catch((error) => {
+            console.log("Playback blocked:", error);
+          });
+
+        ok = 2;
+      }
+
+      document.body.addEventListener(
+        "click",
+        function () {
+          var music = document.getElementById("bgMusic");
+          if (music.paused) {
+            music.play().catch(() => {});
+          }
+        },
+        { once: true },
+      );
+    </script>
+
+    <script type="text/javascript" src="./js/stars.js"></script>
+    <script type="text/javascript" src="./js/typeWriter.js"></script>
+    <script type="text/javascript" src="./js/date.js"></script>
+    <script type="text/javascript" src="./js/playImg.js"></script>
+  </body>
+</html>
